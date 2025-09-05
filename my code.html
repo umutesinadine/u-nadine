@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+    <meta charset="UTF-8">
+    <title>Kwiyandikisha / Booking - IBERE RYA BIGOGWE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Kwiyandikisha / Booking - IBERE RYA BIGOGWE TOURISM</h1>
+
+      
+        <br>
+
+        <form action="submit.php" method="POST" class="form-box">
+            <label>Amazina yawe / Your full name:</label>
+            <input type="text" name="name" required>
+            <br>
+
+              <p><strong>Ushobora kwishyura kuri / Pay via:</strong> 0781994849 (MTN Mobile Money)</p>
+
+
+            <label>Amafaranga azishyura (Frw) / Amount to pay (Frw):</label>
+            <input type="number" name="amount" required>
+            <br>
+
+            <label>Itariki uzaziraho / Date you will visit:</label>
+            <input type="date" name="visit_date" required>
+            <br>
+
+            <input type="submit" value="Ohereza / Submit">
+
+        </form>
+
+        <br>
+        <a class="link" href="list.php">Reba abamaze kwishyura / View people who paid</a>
+    </div>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+    <meta charset="UTF-8">
+    <title>Urutonde rw’abishyuye / List of Payments</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        table {
+            width: 90%;
+            max-width: 800px;
+            margin: 40px auto;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            color: greenyellow;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+           
+            color: black;
+        }
+
+        h2 {
+            text-align: center;
+            color: #1a202c;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Abamaze kwishyura / People who have paid</h2>
+    <table>
+        <tr>
+            <th>Amazina / Name</th>
+            <th>Amafaranga yishyuye / Paid amount (Frw)</th>
+            <th>Itariki yishyuriyeho / Date of payment</th>
+            <th>Itariki azaziraho / Date of visit</th>
+        </tr>
+
+       
+        <tr>
+            <td><?= $row["name"] ?></td>
+            <td><?= $row["amount"] ?></td>
+            <td><?= $row["pay_date"] ?></td>
+            <td><?= $row["visit_date"] ?></td>
+        </tr>
+      
+    </table>
+
+</body>
+</html>
